@@ -21,10 +21,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-r6c(2tk87od9r*)&)kuecp#b+^eb*x&7p1a!f-v-+m8qzngq(='
+import os
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "django-local-dev-key"
+)
+
+DEBUG = os.environ.get(
+    "DEBUG",
+    "True"
+) == "True"
 
 ALLOWED_HOSTS = ['*']
 
@@ -151,5 +158,5 @@ STORAGES = {
 }
 
 CSRF_TRUSTED_ORIGINS = [
-    "barbershop-pos-production.up.railway.app"
+    "https://barbershop-pos-production.up.railway.app"
 ]
