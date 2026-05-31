@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow">
+
+    <h1 class="text-4xl font-bold mb-8">
+        Nueva Venta POS
+    </h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="grid grid-cols-2 gap-6">
+
+            <div>
+                <label class="font-semibold block mb-2">
+                    Cliente
+                </label>
+
+                {{ form.client }}
+            </div>
+
+            <div>
+                <label class="font-semibold block mb-2">
+                    Barbero
+                </label>
+
+                {{ form.barber }}
+            </div>
+
+            <div>
+                <label class="font-semibold block mb-2">
+                    Servicio
+                </label>
+
+                {{ form.service }}
+            </div>
+
+            <div>
+                <label class="font-semibold block mb-2">
+                    Método Pago
+                </label>
+
+                {{ form.payment_method }}
+            </div>
+
+            <div>
+                <label class="font-semibold block mb-2">
+                    Monto
+                </label>
+
+                {{ form.total }}
+            </div>
+
+        </div>
+
+        <div class="mt-6">
+
+            <label class="font-semibold block mb-2">
+                Observaciones
+            </label>
+
+            {{ form.notes }}
+
+        </div>
+
+        <div class="mt-8 flex gap-4">
+
+            <button
+                type="submit"
+                class="bg-black text-white px-6 py-3 rounded-xl">
+
+                Registrar Venta
+
+            </button>
+
+            <a
+                href="{% url 'sale_list' %}"
+                class="bg-gray-300 px-6 py-3 rounded-xl">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

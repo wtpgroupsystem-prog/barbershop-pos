@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow">
+
+    <h1 class="text-4xl font-bold mb-8">
+        Nuevo Servicio
+    </h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="space-y-6">
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Nombre
+                </label>
+
+                {{ form.name }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Precio
+                </label>
+
+                {{ form.price }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Duración (min)
+                </label>
+
+                {{ form.duration }}
+            </div>
+
+        </div>
+
+        <div class="mt-8 flex gap-4">
+
+            <button
+                type="submit"
+                class="bg-black text-white px-6 py-3 rounded-xl">
+
+                Guardar
+
+            </button>
+
+            <a href="/services/"
+                class="bg-gray-200 px-6 py-3 rounded-xl">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

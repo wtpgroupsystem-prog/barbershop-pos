@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+
+    <div>
+
+        <h1 class="text-4xl font-bold">
+            Dashboard BarberShop POS
+        </h1>
+
+        {% if cash_open %}
+        <p class="text-green-600 font-semibold mt-2">
+            🟢 Caja actualmente abierta
+        </p>
+        {% else %}
+        <p class="text-red-600 font-semibold mt-2">
+            🔴 No existe una caja abierta
+        </p>
+        {% endif %}
+
+    </div>
+
+    <div class="flex gap-3 flex-wrap">
+
+        <a href="{% url 'cash_report_pdf' %}"
+           class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg shadow">
+            📄 Reporte PDF
+        </a>
+
+        {% if cash_open %}
+
+        <a href="{% url 'close_cash' %}"
+           class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg shadow">
+            🔒 Cerrar Caja
+        </a>
+
+        {% else %}
+
+        <a href="{% url 'open_cash' %}"
+           class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow">
+            💰 Abrir Caja
+        </a>
+
+        {% endif %}
+
+        <a href="/admin/sales/cashregister/"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow">
+            📋 Historial Cajas
+        </a>
+
+        <a href="/admin"
+           class="bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg shadow">
+            ⚙️ Admin
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ESTADO DE CAJA -->
+
+{% if cash_open %}
+
+<div class="bg-green-50 border border-green-300 rounded-xl p-5 mb-8">
+
+    <h2 class="font-bold text-lg mb-2">
+        Caja Abierta
+    </h2>
+
+    <div class="grid grid-cols-3 gap-6">
+
+        <div>
+            <p class="text-gray-500">
+                Usuario
+            </p>
+            <p class="font-bold">
+                {{ cash_open.opened_by.username }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-gray-500">
+                Apertura
+            </p>
+            <p class="font-bold">
+                ${{ cash_open.opening_amount }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-gray-500">
+                Fecha
+            </p>
+            <p class="font-bold">
+                {{ cash_open.opened_at|date:"d/m/Y H:i" }}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+<!-- CARDS -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+    <div class="bg-white p-6 rounded-2xl shadow">
+
+        <h2 class="text-gray-500 mb-2">
+            Ventas Totales
+        </h2>
+
+        <p class="text-4xl font-bold text-green-600">
+            ${{ total_sales }}
+        </p>
+
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow">
+
+        <h2 class="text-gray-500 mb-2">
+            Citas
+        </h2>
+
+        <p class="text-4xl font-bold text-blue-600">
+            {{ total_appointments }}
+        </p>
+
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow">
+
+        <h2 class="text-gray-500 mb-2">
+            Barberos
+        </h2>
+
+        <p class="text-4xl font-bold text-purple-600">
+            {{ total_barbers }}
+        </p>
+
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow">
+
+        <h2 class="text-gray-500 mb-2">
+            Servicios Vendidos
+        </h2>
+
+        <p class="text-4xl font-bold text-orange-600">
+            {{ total_services }}
+        </p>
+
+    </div>
+
+</div>
+
+<!-- TABLAS -->
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- VENTAS -->
+
+    <div class="bg-white rounded-2xl shadow p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Ventas Recientes
+        </h2>
+
+        <div class="space-y-4">
+
+            {% for sale in recent_sales %}
+
+            <div class="border rounded-xl p-4">
+
+                <div class="flex justify-between">
+
+                    <div>
+
+                        <p class="font-bold">
+                            {{ sale.client }}
+                        </p>
+
+                        <p class="text-gray-500 text-sm">
+                            {{ sale.service }}
+                        </p>
+
+                        <p class="text-xs text-gray-400">
+                            {{ sale.created_at|date:"d/m/Y H:i" }}
+                        </p>
+
+                    </div>
+
+                    <div class="text-right">
+
+                        <p class="font-bold text-green-600">
+                            ${{ sale.total }}
+                        </p>
+
+                        <p class="text-gray-500 text-sm">
+                            {{ sale.get_payment_method_display }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p class="text-gray-500">
+                No hay ventas registradas.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- TOP BARBEROS -->
+
+    <div class="bg-white rounded-2xl shadow p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Top Barberos
+        </h2>
+
+        <div class="space-y-4">
+
+            {% for barber in top_barbers %}
+
+            <div class="border rounded-xl p-4 flex justify-between">
+
+                <p class="font-bold">
+                    {{ barber.barber__user__username }}
+                </p>
+
+                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
+                    {{ barber.total_sales }} ventas
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <p class="text-gray-500">
+                No hay datos disponibles.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- GRAFICOS -->
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
+
+    <div class="bg-white rounded-2xl shadow p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Métodos de Pago
+        </h2>
+
+        <canvas id="paymentChart"></canvas>
+
+    </div>
+
+    <div class="bg-white rounded-2xl shadow p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Ventas Mensuales
+        </h2>
+
+        <canvas id="monthlyChart"></canvas>
+
+    </div>
+
+</div>
+
+{{ payment_labels|json_script:"payment-labels" }}
+{{ payment_totals|json_script:"payment-totals" }}
+
+{{ monthly_labels|json_script:"monthly-labels" }}
+{{ monthly_totals|json_script:"monthly-totals" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const paymentLabels = JSON.parse(
+    document.getElementById('payment-labels').textContent
+);
+
+const paymentTotals = JSON.parse(
+    document.getElementById('payment-totals').textContent
+);
+
+const monthlyLabels = JSON.parse(
+    document.getElementById('monthly-labels').textContent
+);
+
+const monthlyTotals = JSON.parse(
+    document.getElementById('monthly-totals').textContent
+);
+
+new Chart(document.getElementById('paymentChart'), {
+    type: 'doughnut',
+    data: {
+        labels: paymentLabels,
+        datasets: [{
+            data: paymentTotals
+        }]
+    }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+    type: 'bar',
+    data: {
+        labels: monthlyLabels,
+        datasets: [{
+            label: 'Ventas',
+            data: monthlyTotals
+        }]
+    }
+});
+
+</script>
+
+{% endblock %}

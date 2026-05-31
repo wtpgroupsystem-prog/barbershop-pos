@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberShop POS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex">
+
+        <!-- SIDEBAR -->
+
+        <aside class="w-64 bg-black text-white min-h-screen p-6">
+
+            <h1 class="text-3xl font-bold mb-10">
+                Barber POS
+            </h1>
+
+            <nav class="space-y-4">
+
+                <a href="/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Dashboard
+                </a>
+
+                <a href="/clients/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Clientes
+                </a>
+
+                <a href="/barbers/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Barberos
+                </a>
+
+                <a href="/services/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Servicios
+                </a>
+
+                <a href="/appointments/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Agenda
+                </a>
+
+                <a href="/appointments/calendar/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Calendario
+                </a>
+
+                <a href="/services/sales/"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Ventas POS
+                </a>
+
+                <a href="{% url 'report_dashboard' %}"
+                   class="block p-3 rounded-lg hover:bg-gray-800 transition">
+                    Reportes
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTENT -->
+
+        <main class="flex-1 p-8">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

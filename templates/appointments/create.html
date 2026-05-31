@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow">
+
+    <h1 class="text-4xl font-bold mb-8">
+        Nueva Cita
+    </h1>
+
+    <form method="POST">
+
+        {% if form.errors %}
+
+<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mb-6">
+
+    {{ form.errors }}
+
+</div>
+
+{% endif %}
+
+        {% csrf_token %}
+
+        <div class="grid grid-cols-2 gap-6">
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Cliente
+                </label>
+
+                {{ form.client }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Barbero
+                </label>
+
+                {{ form.barber }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Servicio
+                </label>
+
+                {{ form.service }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Estado
+                </label>
+
+                {{ form.status }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Fecha
+                </label>
+
+                {{ form.appointment_date }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Hora
+                </label>
+
+                {{ form.appointment_time }}
+            </div>
+
+        </div>
+
+        <div class="mt-6">
+
+            <label class="block mb-2 font-semibold">
+                Notas
+            </label>
+
+            {{ form.notes }}
+
+        </div>
+
+        <div class="mt-8 flex gap-4">
+
+            <button
+                type="submit"
+                class="bg-black text-white px-6 py-3 rounded-xl">
+
+                Guardar Cita
+
+            </button>
+
+            <a href="/appointments/"
+                class="bg-gray-200 px-6 py-3 rounded-xl">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

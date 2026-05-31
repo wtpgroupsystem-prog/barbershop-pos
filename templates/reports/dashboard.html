@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between mb-8">
+
+    <h1 class="text-4xl font-bold">
+        Reportes Gerenciales
+    </h1>
+
+</div>
+
+<form method="GET"
+      class="bg-white p-4 rounded shadow mb-8">
+
+    <div class="grid grid-cols-3 gap-4">
+
+        {{ form.start_date }}
+
+        {{ form.end_date }}
+
+        <button
+            class="bg-blue-600 text-white rounded px-4">
+
+            Buscar
+
+        </button>
+
+    </div>
+
+</form>
+
+<div class="bg-green-100 p-6 rounded mb-8">
+
+    <h2 class="text-xl font-bold">
+
+        Total Ingresado
+
+    </h2>
+
+    <p class="text-4xl font-bold">
+
+        ${{ total_income }}
+
+    </p>
+
+</div>
+
+<!-- METODOS DE PAGO -->
+
+<div class="bg-white p-6 rounded shadow mb-8">
+
+    <h2 class="text-2xl font-bold mb-4">
+
+        Métodos de Pago
+
+    </h2>
+
+    <table class="w-full">
+
+        <thead>
+
+            <tr>
+
+                <th>Método</th>
+
+                <th>Ventas</th>
+
+                <th>Total</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in payment_methods %}
+
+            <tr>
+
+                <td>
+                    {{ item.payment_method }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+                <td>
+                    ${{ item.total }}
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- SERVICIOS -->
+
+<div class="bg-white p-6 rounded shadow mb-8">
+
+    <h2 class="text-2xl font-bold mb-4">
+
+        Servicios Más Vendidos
+
+    </h2>
+
+    <table class="w-full">
+
+        <thead>
+
+            <tr>
+
+                <th>Servicio</th>
+
+                <th>Cantidad</th>
+
+                <th>Total</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for service in top_services %}
+
+            <tr>
+
+                <td>
+                    {{ service.service__name }}
+                </td>
+
+                <td>
+                    {{ service.total_sales }}
+                </td>
+
+                <td>
+                    ${{ service.amount }}
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- COMISIONES -->
+
+<div class="bg-white p-6 rounded shadow">
+
+    <h2 class="text-2xl font-bold mb-4">
+
+        Comisiones Barberos
+
+    </h2>
+
+    <table class="w-full">
+
+        <thead>
+
+            <tr>
+
+                <th>Barbero</th>
+
+                <th>Cortes</th>
+
+                <th>Facturación</th>
+
+                <th>Comisión</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for barber in commissions %}
+
+            <tr>
+
+                <td>{{ barber.name }}</td>
+
+                <td>{{ barber.cuts }}</td>
+
+                <td>${{ barber.amount }}</td>
+
+                <td>${{ barber.commission }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

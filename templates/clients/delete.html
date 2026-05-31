@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow">
+
+    <h1 class="text-3xl font-bold mb-6">
+        Eliminar Cliente
+    </h1>
+
+    <p class="mb-8 text-lg">
+
+        ¿Seguro que deseas eliminar a:
+
+        <strong>
+            {{ client.full_name }}
+        </strong>?
+
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="flex gap-4">
+
+            <button
+                type="submit"
+                class="bg-red-600 text-white px-6 py-3 rounded-xl">
+
+                Eliminar
+
+            </button>
+
+            <a href="/clients/"
+                class="bg-gray-200 px-6 py-3 rounded-xl">
+
+                Cancelar
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

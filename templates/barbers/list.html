@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+
+    <h1 class="text-4xl font-bold">
+        Barberos
+    </h1>
+
+    <a href="/barbers/create/"
+        class="bg-black text-white px-6 py-3 rounded-xl">
+
+        Nuevo Barbero
+
+    </a>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow overflow-hidden">
+
+    <table class="w-full">
+
+        <thead class="bg-gray-100">
+
+            <tr>
+
+                <th class="p-4 text-left">
+                    Usuario
+                </th>
+
+                <th class="p-4 text-left">
+                    Teléfono
+                </th>
+
+                <th class="p-4 text-left">
+                    Especialidad
+                </th>
+
+                <th class="p-4 text-left">
+                    Comisión
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for barber in barbers %}
+
+            <tr class="border-t">
+
+                <td class="p-4">
+                    {{ barber.user }}
+                </td>
+
+                <td class="p-4">
+                    {{ barber.phone }}
+                </td>
+
+                <td class="p-4">
+                    {{ barber.specialty }}
+                </td>
+
+                <td class="p-4">
+                    {{ barber.commission_percentage }}%
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4"
+                    class="p-6 text-center text-gray-500">
+
+                    No hay barberos registrados
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

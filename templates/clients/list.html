@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+
+    <h1 class="text-4xl font-bold">
+        Clientes
+    </h1>
+
+    <a href="/clients/create/"
+        class="bg-black text-white px-6 py-3 rounded-xl">
+        Nuevo Cliente
+    </a>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow overflow-hidden">
+
+    <table class="w-full">
+
+        <thead class="bg-gray-100">
+
+            <tr>
+
+                <th class="p-4 text-left">Nombre</th>
+                <th class="p-4 text-left">Teléfono</th>
+                <th class="p-4 text-left">Email</th>
+                <th class="p-4 text-left">Fecha Registro</th>
+
+                <th class="p-4 text-left">Acciones</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for client in clients %}
+
+            <tr class="border-t">
+
+                <td class="p-4">
+                    {{ client.full_name }}
+                </td>
+
+                <td class="p-4">
+                    {{ client.phone }}
+                </td>
+
+                <td class="p-4">
+                    {{ client.email }}
+                </td>
+
+                <td class="p-4">
+                    {{ client.created_at }}
+                </td>
+
+                <td class="p-4 flex gap-2">
+
+    <a href="/clients/update/{{ client.id }}/"
+        class="bg-blue-500 text-white px-4 py-2 rounded-lg">
+
+        Editar
+
+    </a>
+
+    <a href="/clients/delete/{{ client.id }}/"
+        class="bg-red-500 text-white px-4 py-2 rounded-lg">
+
+        Eliminar
+
+    </a>
+
+</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4" class="p-6 text-center text-gray-500">
+                    No hay clientes registrados
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
