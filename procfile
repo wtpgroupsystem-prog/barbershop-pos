@@ -1,1 +1,1 @@
-web: gunicorn barbershop_pos.wsgi
+web: gunicorn config.wsgi
